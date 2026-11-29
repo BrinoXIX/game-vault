@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#171A21" />
+  <meta name="description" content="A personal library for tracking your video game collection." />
+  <title>Savepoint — Game Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="redesign.css" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('little-save-point-theme-v1')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Savepoint home"><span class="brand-icon">SP</span><span>savepoint<span class="brand-sub">PERSONAL GAME LIBRARY</span></span></a>
+      <div class="side-label">LIBRARY</div>
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-filter="all"><span>▦</span> All games <b id="nav-count">0</b></button>
+        <button class="nav-item" data-filter="currently-playing"><span>▶</span> In progress</button>
+        <button class="nav-item" data-filter="completed"><span>✓</span> Completed</button>
+        <button class="nav-item" data-filter="on-hold"><span>Ⅱ</span> On hold</button>
+      </nav>
+      <div class="side-label side-tools-label">TOOLS</div>
+      <button class="settings-link" id="settings-open"><span>⚙</span> RAWG API settings</button>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <div class="breadcrumb">LIBRARY <span>/</span> <strong>ALL GAMES</strong></div>
+        <span class="sync-status" id="sync-status" aria-live="polite">Local only</span>
+        <button class="cloud-button" id="cloud-auth-button" type="button"><span>☁</span><span id="cloud-auth-label">Connect sync</span></button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><span class="theme-icon">☼</span><span class="theme-label">Light mode</span></button>
+        <button class="avatar" id="settings-avatar" aria-label="Open settings">⚙</button>
+      </header>
+
+      <section class="welcome-row">
+        <div><div class="eyebrow"><span></span> PLAYER LIBRARY</div><h1>Your games. <em>All in one place.</em></h1><p class="welcome-copy">Track what you’re playing, what you’ve finished, and what’s next.</p></div>
+        <button class="add-button" id="add-game"><span>＋</span> Add a game</button>
+      </section>
+
+      <section class="stats-grid" aria-label="Collection stats">
+        <article class="stat-card stat-cream"><span class="stat-label">TOTAL GAMES</span><strong id="stat-total">0</strong><span class="stat-foot"><i>▦</i> in your library</span><span class="stat-icon">▤</span></article>
+        <article class="stat-card stat-sage"><span class="stat-label">COMPLETED</span><strong id="stat-completed">0</strong><span class="stat-foot"><i>✓</i> finished games</span><span class="stat-icon">✓</span></article>
+        <article class="stat-card stat-lilac"><span class="stat-label">IN PROGRESS</span><strong id="stat-playing">0</strong><span class="stat-foot"><i>▶</i> currently playing</span><span class="stat-icon">▶</span></article>
+      </section>
+
+      <section class="shelf-section" aria-labelledby="shelf-heading">
+        <div class="section-header"><div><div class="eyebrow section-eyebrow"><span></span> COLLECTION</div><h2 id="shelf-heading">All games</h2></div><button class="text-button" id="sort-button">Recently added <span>⌄</span></button></div>
+        <div class="toolbar">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter collection">
+            <button class="filter-pill selected" data-filter="all">All games <span id="pill-all">0</span></button><button class="filter-pill" data-filter="currently-playing">Playing <span id="pill-playing">0</span></button><button class="filter-pill" data-filter="completed">Completed <span id="pill-completed">0</span></button><button class="filter-pill" data-filter="on-hold">On hold <span id="pill-hold">0</span></button>
+          </div>
+          <label class="search-box"><span>⌕</span><input id="library-search" type="search" placeholder="Filter your library…" aria-label="Search your collection" /></label>
+        </div>
+        <div class="game-grid" id="game-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-icon">▦</span><h3>Your library is empty</h3><p>Search RAWG or add a game manually to get started.</p><button class="add-button" id="empty-add">＋ Add a game</button></div>
+        <div class="no-results" id="no-results" hidden>No games match that search. Try another title.</div>
+      </section>
+
+      <footer class="footer-note"><small>Game data powered by RAWG · Library stored on this device</small></footer>
+    </main>
+  </div>
+
+  <dialog class="modal auth-modal" id="auth-modal" aria-labelledby="auth-title">
+    <form id="auth-form">
+      <div class="modal-top"><div><div class="eyebrow"><span></span> CLOUD LIBRARY</div><h2 id="auth-title">Sync across devices</h2></div><button type="button" class="icon-button" data-close="auth-modal" aria-label="Close">×</button></div>
+      <p class="auth-description" id="auth-description">Create an account or sign in to keep your games and RAWG key in sync.</p>
+      <label class="field full">Email<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com" /></label>
+      <label class="field full">Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters" /></label>
+      <p class="auth-message" id="auth-message" aria-live="polite"></p>
+      <div class="modal-actions auth-actions"><button class="quiet-button" type="button" id="auth-mode-toggle">Create an account</button><button class="add-button" type="submit" id="auth-submit">Sign in</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="modal detail-modal" id="details-modal" aria-labelledby="details-title">
+    <div class="modal-top"><div><div class="eyebrow"><span></span> GAME OVERVIEW</div><div class="detail-heading"><h2 id="details-title">Game details</h2><span id="details-status" class="status-badge">In progress</span></div></div><button type="button" class="icon-button" data-close="details-modal" aria-label="Close">×</button></div>
+    <div class="detail-layout"><div class="detail-poster-frame"><img id="details-poster" alt="Game poster" /><div id="details-poster-fallback" class="poster-placeholder" hidden></div></div><div class="detail-content"><div class="detail-facts"><div class="detail-fact"><span>RELEASE DATE</span><strong id="details-release">—</strong></div><div class="detail-fact"><span>PLATFORMS</span><strong id="details-platforms">—</strong></div></div><section class="detail-synopsis"><h3>Overview</h3><p id="details-synopsis"></p></section><section class="detail-ratings"><h3>Ratings</h3><div class="detail-rating-grid"><div class="detail-rating"><span>YOUR RATING</span><strong id="details-mine">—</strong><small>/ 10</small></div><div class="detail-rating"><span>IGN</span><strong id="details-ign">—</strong><small>/ 10</small></div><div class="detail-rating"><span>METACRITIC</span><strong id="details-meta">—</strong><small>/ 100</small></div><div class="detail-rating"><span>OPENCRITIC</span><strong id="details-opencritic">—</strong><small>/ 100</small></div><div class="detail-rating"><span>RAWG PLAYERS</span><strong id="details-rawg">—</strong><small>/ 5</small></div></div></section><p class="detail-score-note">Scores can be added or updated in Edit details.</p></div></div>
+    <div class="modal-actions detail-actions"><button type="button" class="quiet-button" id="details-edit" hidden>Edit details</button><button type="button" class="add-button" id="details-add">Add to library</button></div>
+  </dialog>
+
+  <dialog class="modal" id="game-modal" aria-labelledby="modal-title"><form id="game-form">
+    <div class="modal-top"><div><div class="eyebrow"><span></span> GAME DETAILS</div><h2 id="modal-title">Add a game</h2></div><button type="button" class="icon-button" data-close="game-modal" aria-label="Close">×</button></div>
+    <input type="hidden" id="game-id" />
+    <div class="form-grid"><label class="field full">Game title<input id="game-name" required maxlength="100" placeholder="Enter a game title" /></label><label class="field full">Poster image URL<input id="game-poster" type="url" placeholder="https://…" /></label><label class="field">Release date<input id="game-date" type="date" /></label><label class="field">Platforms<input id="game-platforms" placeholder="PC, PlayStation 5…" /></label><label class="field full">Synopsis<textarea id="game-synopsis" rows="3" placeholder="Game overview"></textarea></label><label class="field">Status<select id="game-status"><option value="currently-playing">Currently playing</option><option value="completed">Completed</option><option value="on-hold">On hold</option></select></label><label class="field">Your rating <span class="field-hint">out of 10</span><input id="game-my-rating" type="number" min="0" max="10" step="0.1" placeholder="—" /></label><div class="rating-fields full"><div class="rating-fields-title">CRITIC SCORES <span>add or update scores</span></div><label class="field">IGN<input id="game-ign" type="number" min="0" max="10" step="0.1" placeholder="— / 10" /></label><label class="field">Metacritic<input id="game-meta" type="number" min="0" max="100" step="1" placeholder="— / 100" /></label><label class="field">OpenCritic<input id="game-opencritic" type="number" min="0" max="100" step="1" placeholder="— / 100" /></label></div></div>
+    <div class="modal-actions"><button type="button" class="quiet-button" id="delete-game" hidden>Remove game</button><button type="button" class="quiet-button" data-close="game-modal">Cancel</button><button class="add-button" type="submit">Save game <span>↗</span></button></div>
+  </form></dialog>
+
+  <dialog class="modal search-modal" id="search-modal" aria-labelledby="search-title"><div class="modal-top"><div><div class="eyebrow"><span></span> SEARCH THE DATABASE</div><h2 id="search-title">Find a game</h2></div><button type="button" class="icon-button" data-close="search-modal" aria-label="Close">×</button></div><form id="rawg-search-form" class="rawg-form"><label class="search-box rawg-search-box"><span>⌕</span><input id="rawg-query" type="search" placeholder="Search by title…" aria-label="Search games on RAWG" required /><button type="submit">Search</button></label></form><div id="rawg-message" class="rawg-message">Add your RAWG API key in settings to search the game database.</div><button type="button" class="text-button rawg-settings-link" id="rawg-settings">⚙ Configure RAWG search</button><div id="rawg-results" class="rawg-results"></div><div class="manual-add-row"><span>Can’t find your game?</span><button type="button" class="text-button" id="manual-add">Add manually ↗</button></div></dialog>
+
+  <dialog class="modal settings-modal" id="settings-modal" aria-labelledby="settings-title"><form id="settings-form"><div class="modal-top"><div><div class="eyebrow"><span></span> CONNECTIONS</div><h2 id="settings-title">RAWG settings</h2></div><button type="button" class="icon-button" data-close="settings-modal" aria-label="Close">×</button></div><label class="field full">RAWG API key <span class="field-hint">stored in this browser</span><input id="api-key" type="password" autocomplete="off" placeholder="Paste your RAWG API key" /></label><p class="settings-help">Connect a personal RAWG API key to search game titles and import release dates, platforms, synopsis, artwork and Metacritic scores. IGN and OpenCritic scores can be entered in game details.</p><a class="api-link" href="https://rawg.io/apidocs" target="_blank" rel="noreferrer">Get a RAWG API key <span>↗</span></a><div class="modal-actions"><button class="quiet-button" type="button" data-close="settings-modal">Cancel</button><button class="add-button" type="submit">Save settings</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
