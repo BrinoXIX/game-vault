@@ -180,3 +180,13 @@ h1 em { color: var(--champagne); font-style: normal; font-weight: 700; }
 .auth-actions #auth-mode-toggle { border-color: transparent; background: transparent; color: var(--steel); }
 .auth-actions #auth-submit:disabled { opacity: .6; cursor: wait; }
 @media (max-width: 760px) { .sync-status { display: none; } .cloud-button { width: 31px; height: 31px; justify-content: center; padding: 0; border-radius: 6px; font-size: 0; } .cloud-button>span:first-child { font-size: 15px; } }
+
+/* Header actions: keep sync, account, theme and settings comfortably spaced */
+.topbar { gap: 24px; }
+.topbar-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; flex-shrink: 0; }
+.topbar-actions .sync-status { margin-left: 0; }
+.topbar-actions .theme-toggle { margin-left: 0; }
+@media (max-width: 760px) {
+  .topbar { gap: 10px; }
+  .topbar-actions { gap: 7px; }
+}
