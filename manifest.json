@@ -1,0 +1,10 @@
+{
+  "name": "SavePoint — Game Vault",
+  "short_name": "SavePoint",
+  "description": "Your personal game library",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#171A21",
+  "theme_color": "#171A21",
+  "icons": [{ "src": "assets/savepoint-icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}
